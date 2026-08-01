@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MTH001 by Muhammad Moeez</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #0f172a;
+        color: white;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .quiz-box {
+        width: 100%;
+        max-width: 900px;
+        background: #1e293b;
+        padding: 30px;
+        border-radius: 20px;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #38bdf8;
+      }
+
+      #questionNumber {
+        margin-bottom: 10px;
+        color: #94a3b8;
+      }
+
+      #question {
+        font-size: 24px;
+        line-height: 1.5;
+        margin-bottom: 25px;
+      }
+
+      .option {
+        width: 100%;
+        padding: 15px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 10px;
+        background: #334155;
+        color: white;
+        font-size: 16px;
+        text-align: left;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .option:hover {
+        background: #475569;
+      }
+
+      .selected {
+        background: #0ea5e9 !important;
+      }
+
+      .correct {
+        background: #16a34a !important;
+      }
+
+      .wrong {
+        background: #dc2626 !important;
+      }
+
+      #nextBtn,
+      #submitBtn,
+      #showResultBtn {
+        margin-top: 20px;
+        padding: 14px 25px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+      }
+
+      #nextBtn {
+        background: #0ea5e9;
+      }
+
+      #submitBtn {
+        background: #22c55e;
+        display: none;
+      }
+
+      #showResultBtn {
+        background: #f59e0b;
+        display: none;
+      }
+
+      #resultBox {
+        margin-top: 25px;
+        text-align: center;
+        font-size: 28px;
+      }
+      .header {
+        width: 100%;
+        background: #1e293b;
+        padding: 18px 30px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+      }
+
+      .nav-list {
+        list-style: none;
+        display: grid;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .nav-list li a {
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .nav-list li a:hover {
+        color: #38bdf8;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header {
+          padding: 15px 20px;
+        }
+
+        .nav-list li a {
+          font-size: 18px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header {
+          padding: 12px 15px;
+        }
+
+        .nav-list li a {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="quiz-box">
+      <h1>MTH001 Part 1 Final</h1>
+      <h1 style="font-size: 16px">
+        <q>Functions, partial order, sets, relations</q>
+      </h1>
+      <div id="quizArea">
+        <div id="questionNumber"></div>
+
+        <div id="question"></div>
+
+        <div id="options"></div>
+
+        <button id="nextBtn">Next Question</button>
+
+        <button id="submitBtn">Submit Quiz</button>
+
+        <button id="showResultBtn">Show Result</button>
+
+        <div id="resultBox"></div>
+      </div>
+    </div>
+
+    <script>
+      const quizData = [
+        // ===== Formula / Concept Based (1–10) =====
+        {
+          question: "The formula for the Cartesian product of sets A and B is:",
+          options: ["A ∩ B", "A × B", "A ∪ B", "A − B"],
+          answer: "A × B",
+        },
+        {
+          question: "The formula for the complement of set A is:",
+          options: ["A'", "A × B", "A ∪ B", "A ∩ B"],
+          answer: "A'",
+        },
+        {
+          question: "The identity law of sets is:",
+          options: ["A ∪ ∅ = A", "A ∩ B = B", "A − A = A", "A ∪ U = ∅"],
+          answer: "A ∪ ∅ = A",
+        },
+        {
+          question: "The commutative law for intersection is:",
+          options: ["A ∩ B = B ∩ A", "A ∪ B = A", "A − B = B − A", "A × B = B"],
+          answer: "A ∩ B = B ∩ A",
+        },
+        {
+          question: "De Morgan's first law is:",
+          options: [
+            "(A ∪ B)' = A' ∩ B'",
+            "(A ∩ B)' = A ∩ B",
+            "A ∪ B = B ∩ A",
+            "(A ∪ B)' = A ∪ B",
+          ],
+          answer: "(A ∪ B)' = A' ∩ B'",
+        },
+        {
+          question: "A function is one-to-one if:",
+          options: [
+            "Different inputs have different outputs",
+            "Every output has many inputs",
+            "All outputs are same",
+            "No input has output",
+          ],
+          answer: "Different inputs have different outputs",
+        },
+        {
+          question: "The domain of a relation consists of:",
+          options: [
+            "First elements of ordered pairs",
+            "Second elements only",
+            "All subsets",
+            "Only common elements",
+          ],
+          answer: "First elements of ordered pairs",
+        },
+        {
+          question: "The range of a relation consists of:",
+          options: [
+            "Second elements of ordered pairs",
+            "First elements only",
+            "Universal set",
+            "Empty set",
+          ],
+          answer: "Second elements of ordered pairs",
+        },
+        {
+          question: "A relation is reflexive if:",
+          options: [
+            "(a,a) belongs to R for every element a",
+            "(a,b) belongs to R for all a,b",
+            "No element relates to itself",
+            "Relation is symmetric only",
+          ],
+          answer: "(a,a) belongs to R for every element a",
+        },
+        {
+          question: "Two ordered pairs are equal when:",
+          options: [
+            "Their corresponding components are equal",
+            "Only first components are equal",
+            "Only second components are equal",
+            "Their sums are equal",
+          ],
+          answer: "Their corresponding components are equal",
+        },
+
+        // ===== Topic Based (11–20) =====
+        {
+          question: "Which form lists all elements of a set?",
+          options: [
+            "Tabular form",
+            "Set-builder form",
+            "Interval form",
+            "Matrix form",
+          ],
+          answer: "Tabular form",
+        },
+        {
+          question: "The set of irrational numbers contains:",
+          options: ["√2", "5", "-3", "0"],
+          answer: "√2",
+        },
+        {
+          question: "The intersection of two sets contains:",
+          options: [
+            "Common elements",
+            "All elements",
+            "Only distinct elements",
+            "No elements",
+          ],
+          answer: "Common elements",
+        },
+        {
+          question: "The union of two sets contains:",
+          options: [
+            "All elements from both sets",
+            "Only common elements",
+            "Only first set",
+            "Only second set",
+          ],
+          answer: "All elements from both sets",
+        },
+        {
+          question: "A Venn diagram is mainly used to represent:",
+          options: ["Sets", "Matrices", "Graphs", "Functions only"],
+          answer: "Sets",
+        },
+        {
+          question:
+            "Which representation is used to show a relation visually with arrows?",
+          options: ["Directed graph", "Histogram", "Pie chart", "Bar graph"],
+          answer: "Directed graph",
+        },
+        {
+          question: "The matrix of a relation represents:",
+          options: [
+            "Ordered pairs",
+            "Subsets",
+            "Functions only",
+            "Irrational numbers",
+          ],
+          answer: "Ordered pairs",
+        },
+        {
+          question: "If f(x)=4x−7, then this function is:",
+          options: ["One-to-one", "Constant", "Many-to-one", "Undefined"],
+          answer: "One-to-one",
+        },
+        {
+          question: "A proper subset of A is:",
+          options: [
+            "A subset not equal to A",
+            "A equal to A",
+            "Universal set",
+            "Empty relation",
+          ],
+          answer: "A subset not equal to A",
+        },
+        {
+          question: "The topics most emphasized in this practice sheet are:",
+          options: [
+            "Sets, Relations and Functions",
+            "Calculus",
+            "Trigonometry",
+            "Probability",
+          ],
+          answer: "Sets, Relations and Functions",
+        },
+      ];
+      quizData.sort(() => Math.random() - 0.5);
+
+      let currentQuestion = 0;
+      let score = 0;
+
+      const userAnswers = [];
+
+      const questionEl = document.getElementById("question");
+      const optionsEl = document.getElementById("options");
+      const nextBtn = document.getElementById("nextBtn");
+      const submitBtn = document.getElementById("submitBtn");
+      const showResultBtn = document.getElementById("showResultBtn");
+      const resultBox = document.getElementById("resultBox");
+      const questionNumber = document.getElementById("questionNumber");
+
+      function loadQuestion() {
+        resetState();
+
+        let currentQuiz = quizData[currentQuestion];
+
+        questionNumber.innerHTML = `Question ${currentQuestion + 1} of ${quizData.length}`;
+
+        questionEl.innerHTML = currentQuiz.question;
+
+        currentQuiz.options.forEach((option) => {
+          const button = document.createElement("button");
+
+          button.innerHTML = option;
+
+          button.classList.add("option");
+
+          button.addEventListener("click", () => selectOption(button, option));
+
+          optionsEl.appendChild(button);
+        });
+      }
+
+      function resetState() {
+        optionsEl.innerHTML = "";
+      }
+
+      function selectOption(button, option) {
+        const buttons = document.querySelectorAll(".option");
+
+        buttons.forEach((btn) => btn.classList.remove("selected"));
+
+        button.classList.add("selected");
+
+        userAnswers[currentQuestion] = option;
+      }
+
+      nextBtn.addEventListener("click", () => {
+        if (userAnswers[currentQuestion] == null) {
+          alert("Please select an answer");
+
+          return;
+        }
+
+        currentQuestion++;
+
+        if (currentQuestion < quizData.length) {
+          loadQuestion();
+        } else {
+          nextBtn.style.display = "none";
+
+          submitBtn.style.display = "inline-block";
+
+          questionNumber.innerHTML = "";
+
+          questionEl.innerHTML = "Quiz Completed. Click Submit Quiz";
+
+          optionsEl.innerHTML = "";
+        }
+      });
+
+      submitBtn.addEventListener("click", () => {
+        score = 0;
+
+        quizData.forEach((q, index) => {
+          if (userAnswers[index] === q.answer) {
+            score++;
+          }
+        });
+
+        let percentage = ((score / quizData.length) * 100).toFixed(2);
+
+        resultBox.innerHTML = `
+          Your Score: ${score} / ${quizData.length}
+          <br><br>
+          Percentage: ${percentage}%
+          `;
+
+        submitBtn.style.display = "none";
+
+        showResultBtn.style.display = "inline-block";
+      });
+
+      showResultBtn.addEventListener("click", () => {
+        let resultHTML = "";
+
+        quizData.forEach((q, index) => {
+          let userAns = userAnswers[index];
+
+          let isCorrect = userAns === q.answer;
+
+          resultHTML += `
+
+          <div style="
+          background:#334155;
+          padding:20px;
+          border-radius:12px;
+          margin-top:20px;
+          text-align:left;
+          ">
+
+          <h3>Q${index + 1}: ${q.question}</h3>
+
+          <p style="margin-top:10px;">
+          Your Answer:
+          <span style="color:${isCorrect ? "#22c55e" : "#ef4444"}">
+          ${userAns}
+          </span>
+          </p>
+
+          <p style="margin-top:8px;">
+          Correct Answer:
+          <span style="color:#22c55e">
+          ${q.answer}
+          </span>
+          </p>
+
+          </div>
+
+          `;
+        });
+
+        document.getElementById("quizArea").innerHTML = resultHTML;
+      });
+
+      loadQuestion();
+    </script>
+  </body>
+</html>
